@@ -38,30 +38,24 @@ Local project only. Not submitted to the Bagisto extension marketplace, not push
 
 ## Inbox delivery
 
-Buyer messages from a Bagisto store do **not** reach a Synerixis inbox today.
+The local Synerixis service (branch `feat/storefront-site-inbound`, commit `c975b38a`, not merged and not deployed)
+accepts buyer messages from a connected Bagisto store.
 
-What was checked, read-only, in the Synerixis main program (`/workspace/Synerixis`):
+The local connection flow:
 
-- There is no Bagisto code, Bagisto connection type, or Bagisto inbound route.
-  A search for "bagisto" in the main repository finds no file.
-- The live service `https://api.synerixis.com/api/webhook/bagisto/chat` returns 404 for GET and POST.
-- The existing storefront inbound routes are for Shoplazza, Shopify and WooCommerce.
-  Those routes accept a message only for a shop that already has an active connection on that platform,
-  with a matching widget signature and a matching site origin.
+1. In the Synerixis workbench, open Shops, add Bagisto, enter the homepage address, and save.
+   Synerixis returns a widget key for that site.
+2. Paste the widget key, or the whole chat script, into this package's widget key setting.
+3. The storefront widget posts to the path `/api/webhook/bagisto/chat`.
+   The chat script signs the message with the widget key and sends `X-Synerixis-Signature`.
+4. The local service accepts the message when the shop is bound on that platform, the signature matches the widget key
+   issued for that binding, and, outside Development, the browser origin matches the bound site.
+   An unbound shop or a wrong signature is rejected.
 
-Because of this, the package points `data-chat-path` at
-`https://api.synerixis.com/api/webhook/bagisto/chat`. It does not send Bagisto traffic to the WooCommerce route,
-which would be rejected and would mix Bagisto shops into the WooCommerce platform.
+The live service `https://api.synerixis.com/api/webhook/bagisto/chat` still returns 404,
+because the local inbound change is not deployed. A merchant using the live service cannot receive these messages yet.
 
-What is missing before messages can arrive:
-
-1. In the Synerixis service: a Bagisto connection, a way for a merchant to connect a Bagisto store and get a
-   widget key for it, and an inbound route such as `/api/webhook/bagisto/chat` (plus poll and image upload if
-   those should work) that verifies the widget signature and stores the message in the merchant inbox.
-2. Cross-origin access for the connected Bagisto store origin on that route.
-3. After that, confirm the path in this package matches the route that was added.
-
-The main program was not changed.
+This package does not send Bagisto traffic to the WooCommerce route.
 
 ## How Bagisto extensions are installed
 

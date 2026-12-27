@@ -16,7 +16,7 @@ return [
             'widget-key-info' => 'Paste the widget key, or the whole chat script, for this store from your Synerixis workbench.',
             'shop-address' => 'Shop address',
             'shop-address-info' => 'Leave empty to use the shop address in the pasted chat script, or the address of this store.',
-            'limitation' => 'Current limitation',
+            'limitation' => 'Connection',
         ],
     ],
 ];
