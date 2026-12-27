@@ -1,0 +1,27 @@
+{
+    "name": "synerixis/bagisto-storefront-chat",
+    "description": "Synerixis Storefront Chat for Bagisto. Connects a Bagisto store to Synerixis Customer Support (Synerixis 智能客服). Buyer messages from several stores arrive in one inbox. AI can reply to buyers automatically. The extension is free. Full use requires a Synerixis account.",
+    "type": "bagisto-package",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Synerixis"
+        }
+    ],
+    "require": {
+        "php": "^8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Synerixis\\StorefrontChat\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Synerixis\\StorefrontChat\\Providers\\StorefrontChatServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable"
+}
