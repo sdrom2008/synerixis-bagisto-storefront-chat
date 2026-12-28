@@ -18,7 +18,7 @@ class Widget
 
     /**
      * Intended inbound path for Bagisto storefronts.
-     * Present in the local Synerixis service; the live service does not serve it until that change is deployed.
+     * Served by the live Synerixis service.
      */
     public const BAGISTO_CHAT_PATH = '/api/webhook/bagisto/chat';
 

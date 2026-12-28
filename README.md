@@ -38,8 +38,7 @@ Local project only. Not submitted to the Bagisto extension marketplace, not push
 
 ## Inbox delivery
 
-The local Synerixis service (branch `feat/storefront-site-inbound`, commit `c975b38a`, not merged and not deployed)
-accepts buyer messages from a connected Bagisto store.
+The live Synerixis service accepts buyer messages from a connected Bagisto store.
 
 The local connection flow:
 
@@ -52,8 +51,7 @@ The local connection flow:
    issued for that binding, and, outside Development, the browser origin matches the bound site.
    An unbound shop or a wrong signature is rejected.
 
-The live service `https://api.synerixis.com/api/webhook/bagisto/chat` still returns 404,
-because the local inbound change is not deployed. A merchant using the live service cannot receive these messages yet.
+The live service `https://api.synerixis.com/api/webhook/bagisto/chat` accepts a correctly signed buyer message from a bound Bagisto store. A wrong signature, an unbound shop, or a request from another origin is rejected.
 
 This package does not send Bagisto traffic to the WooCommerce route.
 
