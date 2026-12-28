@@ -1,7 +1,7 @@
 # Synerixis Storefront Chat for Bagisto
 
 Bagisto package `synerixis/bagisto-storefront-chat` (namespace `Synerixis\StorefrontChat`).
-Local project only. Not submitted to the Bagisto extension marketplace, not pushed to any repository.
+This repository is public. The extension was submitted to the Bagisto extension form and is awaiting review.
 
 ## What the package does
 
